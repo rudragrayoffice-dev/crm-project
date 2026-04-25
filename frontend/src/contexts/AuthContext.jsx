@@ -37,7 +37,8 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    try { await api.post("/auth/logout"); } catch (_) {}
+    const rt = localStorage.getItem("refresh_token");
+    try { await api.post("/auth/logout", { refresh_token: rt }); } catch (_) {}
     localStorage.removeItem("access_token");
     localStorage.removeItem("refresh_token");
     setUser(null);

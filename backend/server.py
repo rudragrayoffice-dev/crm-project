@@ -44,6 +44,9 @@ class LoginRequest(BaseModel):
 class RefreshRequest(BaseModel):
     refresh_token: str
 
+class LogoutRequest(BaseModel):
+    refresh_token: Optional[str] = None
+
 class TeamCreate(BaseModel):
     name: str
     description: Optional[str] = ""
@@ -298,6 +301,9 @@ async def refresh_token(body: RefreshRequest):
         payload = jwt.decode(body.refresh_token, get_jwt_secret(), algorithms=[JWT_ALGORITHM])
         if payload.get("type") != "refresh":
             raise HTTPException(status_code=401, detail="Invalid token")
+        # Blacklist check
+        if await db.token_blacklist.find_one({"token": body.refresh_token}):
+            raise HTTPException(status_code=401, detail="Refresh token revoked")
         user = await db.users.find_one({"id": payload["sub"]}, {"_id": 0, "password_hash": 0})
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
@@ -314,7 +320,19 @@ async def me(user: dict = Depends(get_current_user)):
     return user
 
 @api.post("/auth/logout")
-async def logout():
+async def logout(body: LogoutRequest):
+    if body.refresh_token:
+        try:
+            payload = jwt.decode(body.refresh_token, get_jwt_secret(), algorithms=[JWT_ALGORITHM], options={"verify_exp": False})
+            exp_ts = payload.get("exp")
+            expires_at = datetime.fromtimestamp(exp_ts, tz=timezone.utc) if exp_ts else (now_utc() + timedelta(days=REFRESH_TTL_DAYS))
+            await db.token_blacklist.update_one(
+                {"token": body.refresh_token},
+                {"$set": {"token": body.refresh_token, "expires_at": expires_at, "revoked_at": iso(now_utc())}},
+                upsert=True,
+            )
+        except jwt.InvalidTokenError:
+            pass
     return {"ok": True}
 
 # ----------------------------- TEAMS (admin only) -----------------------------

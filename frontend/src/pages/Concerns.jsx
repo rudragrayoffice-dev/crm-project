@@ -72,6 +72,17 @@ export default function Concerns() {
   const [form, setForm] = useState({ userId: "", withdrawTime: "", remark: "", team_id: "" });
   const [submitting, setSubmitting] = useState(false);
 
+  // Parse "2026-04-25 17:07:21" or "2026-04-25T17:07:21" or any ISO format.
+  // Returns ISO string or null.
+  const parseWithdrawTime = (raw) => {
+    if (!raw) return null;
+    const s = raw.trim().replace(" ", "T");
+    const d = new Date(s);
+    if (isNaN(d.getTime())) return null;
+    return d.toISOString();
+  };
+  const wtPreview = parseWithdrawTime(form.withdrawTime);
+
   // Status update dialog
   const [statusOpen, setStatusOpen] = useState(false);
   const [target, setTarget] = useState(null);
@@ -121,11 +132,16 @@ export default function Concerns() {
       toast.error("Please fill all required fields");
       return;
     }
+    const iso = parseWithdrawTime(form.withdrawTime);
+    if (!iso) {
+      toast.error("Invalid withdraw time. Use format: 2026-04-25 17:07:21");
+      return;
+    }
     setSubmitting(true);
     try {
       await api.post("/concerns", {
         userId: form.userId.trim(),
-        withdrawTime: new Date(form.withdrawTime).toISOString(),
+        withdrawTime: iso,
         remark: form.remark,
         team_id: form.team_id,
       });
@@ -270,7 +286,23 @@ export default function Concerns() {
             <div className="space-y-2"><Label>User ID *</Label>
               <Input value={form.userId} onChange={(e) => setForm({ ...form, userId: e.target.value })} required data-testid="form-userid" /></div>
             <div className="space-y-2"><Label>Withdraw Time *</Label>
-              <Input type="datetime-local" value={form.withdrawTime} onChange={(e) => setForm({ ...form, withdrawTime: e.target.value })} required data-testid="form-withdrawtime" /></div>
+              <Input
+                type="text"
+                placeholder="2026-04-25 17:07:21"
+                value={form.withdrawTime}
+                onChange={(e) => setForm({ ...form, withdrawTime: e.target.value })}
+                required
+                data-testid="form-withdrawtime"
+              />
+              <div className="text-[11px] text-muted-foreground">
+                Paste format: <span className="font-mono">YYYY-MM-DD HH:MM:SS</span>
+                {form.withdrawTime && (
+                  <span className={`ml-2 ${wtPreview ? "text-emerald-600" : "text-red-600"}`}>
+                    {wtPreview ? `→ ${new Date(wtPreview).toLocaleString()}` : "Invalid format"}
+                  </span>
+                )}
+              </div>
+            </div>
             <div className="space-y-2"><Label>Team *</Label>
               <Select value={form.team_id} onValueChange={(v) => setForm({ ...form, team_id: v })}>
                 <SelectTrigger data-testid="form-team"><SelectValue placeholder="Select team" /></SelectTrigger>
