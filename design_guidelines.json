@@ -1,0 +1,156 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 4: Swiss & High-Contrast (Tailored for Eye-Comfort CRM)",
+  "color_palette": {
+    "css_variables": {
+      "light": {
+        "--background": "210 20% 98%",
+        "--foreground": "222 47% 11%",
+        "--card": "0 0% 100%",
+        "--card-foreground": "222 47% 11%",
+        "--popover": "0 0% 100%",
+        "--popover-foreground": "222 47% 11%",
+        "--primary": "222 47% 11%",
+        "--primary-foreground": "210 40% 98%",
+        "--secondary": "210 14% 89%",
+        "--secondary-foreground": "222 47% 11%",
+        "--muted": "210 14% 89%",
+        "--muted-foreground": "215 16% 47%",
+        "--accent": "210 14% 89%",
+        "--accent-foreground": "222 47% 11%",
+        "--destructive": "0 84.2% 60.2%",
+        "--destructive-foreground": "210 40% 98%",
+        "--border": "214 32% 91%",
+        "--input": "214 32% 91%",
+        "--ring": "222 84% 4.9%",
+        "--radius": "0.5rem"
+      },
+      "dark": {
+        "--background": "222 47% 11%",
+        "--foreground": "210 40% 98%",
+        "--card": "222 47% 11%",
+        "--card-foreground": "210 40% 98%",
+        "--popover": "222 47% 11%",
+        "--popover-foreground": "210 40% 98%",
+        "--primary": "210 40% 98%",
+        "--primary-foreground": "222 47% 11%",
+        "--secondary": "217.2 32.6% 17.5%",
+        "--secondary-foreground": "210 40% 98%",
+        "--muted": "217.2 32.6% 17.5%",
+        "--muted-foreground": "215 20.2% 65.1%",
+        "--accent": "217.2 32.6% 17.5%",
+        "--accent-foreground": "210 40% 98%",
+        "--destructive": "0 62.8% 30.6%",
+        "--destructive-foreground": "210 40% 98%",
+        "--border": "217.2 32.6% 17.5%",
+        "--input": "217.2 32.6% 17.5%",
+        "--ring": "212.7 26.8% 83.9%"
+      }
+    },
+    "status_colors": {
+      "checking": "hsl(221, 83%, 53%)",
+      "pending": "hsl(38, 92%, 50%)",
+      "success": "hsl(142, 71%, 45%)",
+      "resolved": "hsl(142, 71%, 45%)",
+      "refunded": "hsl(215, 16%, 47%)"
+    },
+    "rules": [
+      "Use soft slate-50 background for eye comfort. No stark white backgrounds.",
+      "Never use pure black; always tint neutral greys with blue (slate series)."
+    ]
+  },
+  "typography": {
+    "headings": "Manrope",
+    "body": "IBM Plex Sans",
+    "rules": [
+      "No Inter, Roboto, or generic sans for headings.",
+      "Headings > 32px must use tracking-tight.",
+      "Overlines and Labels must be uppercase, text-xs, and wide tracking-[0.2em].",
+      "Line Height: tight for headers (leading-none), loose for body (leading-relaxed).",
+      "Use tabular-nums class for all bonus amounts, analytics data, and money metrics."
+    ]
+  },
+  "layout_and_spacing": {
+    "strategy": "Control Room Grid",
+    "spacing_scale": "p-1, p-2, p-4, p-6, p-8, p-12",
+    "rules": [
+      "Implement an F-pattern hierarchy: Place North Star Metrics (Global Search, Key Analytics) top-left.",
+      "Base Dashboard Grid: grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with tight gaps (gap-4 or gap-6).",
+      "Containers with borders MUST have internal padding (minimum p-6) to prevent text collision.",
+      "Every pixel in dashboards must be utilized. Use h-full on children.",
+      "Navigation: Collapsible left-sidebar on desktop, hamburger menu on mobile only.",
+      "Grid items MUST be direct children of grid containers."
+    ]
+  },
+  "components": {
+    "cards": {
+      "style": "Flat background, 1px subtle border (border-border), rounded-lg, NO shadow by default.",
+      "hover": "Hover state: -translate-y-1, shadow-md, darker border. (Subtle lift)."
+    },
+    "buttons": {
+      "style": "Solid colors or subtle outlines. No gradients.",
+      "hover": "ALWAYS explicitly set text color on hover. Example: hover:bg-slate-800 hover:text-white"
+    },
+    "inputs_and_forms": {
+      "style": "Shadcn UI Input/Select. Flat solid backgrounds instead of glass.",
+      "rules": "Avoid native HTML select/input date. Use Shadcn components. Left-align dense form fields."
+    },
+    "tables": {
+      "style": "Clean data tables (Shadcn Table) with hoverable rows (hover:bg-muted/50). Tabular formatting for numbers."
+    },
+    "notifications": {
+      "style": "In-app only. Use Sonner for toasts."
+    }
+  },
+  "motion_and_interaction": {
+    "rules": [
+      "Minimalist animations for dashboards. Use micro-interactions for feedback.",
+      "Hover states on all interactive elements.",
+      "Transitions MUST use specific properties: transition: transform 0.2s ease, opacity 0.2s ease.",
+      "Respect prefers-reduced-motion: Add aria-hidden='true' to purely decorative animations."
+    ]
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "rules": [
+      "lucide-react is the default for Shadcn. Use it consistently across the sidebar, cards, and status icons."
+    ]
+  },
+  "accessibility": {
+    "rules": [
+      "Normal text: Minimum 4.5:1 contrast. Large text: Minimum 3:1 contrast.",
+      "Focus states MUST have higher contrast than default.",
+      "Do NOT rely on color alone for Concern status (CHECKING/PENDING). Always pair with an icon or label.",
+      "Add data-testid to ALL interactive elements (buttons, links, form inputs, status badges)."
+    ]
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1758518731468-98e90ffd7430?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBvZmZpY2UlMjB0ZWFtJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzc3MTE1OTkwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional team portrait",
+        "category": "team_avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1739298061757-7a3339cee982?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBvZmZpY2UlMjB0ZWFtJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzc3MTE1OTkwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional team portrait 2",
+        "category": "team_avatar_2"
+      }
+    ],
+    "rules": [
+      "NEVER use placeholder URLs (e.g., via.placeholder.com). Use the provided image URLs for team avatars or user profiles."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. Setup Shadcn UI components: Button, Card, Table, Form, Input, Select, Badge, Avatar, Sidebar, Tabs.",
+    "2. Global CSS Configuration: Replace the contents of /app/frontend/src/index.css variables with the css_variables provided in this JSON.",
+    "3. Apply Font Imports: Add Google Fonts imports for 'Manrope' (Headings) and 'IBM Plex Sans' (Body) in index.css, and update tailwind.config.js font-family configuration.",
+    "4. Layout Implementation: Create a unified Admin Layout with a collapsible Left Sidebar (Multi-team Navigation) and a Top Header (Global Search, Real-time Notification Bell, Daily Tracker summary).",
+    "5. Concern Flow: Implement the concern management cards with status transition logic (CHECKING -> PENDING -> SUCCESS/REFUNDED/SOLVED -> RESOLVED).",
+    "6. Bonus Flow: Implement bonus calculation cards (WELCOME 10%, DAY_DEPOSIT 5%).",
+    "7. Analytics: Use 'recharts' to build the Advanced Analytics Dashboard. Do NOT use D3 for standard line/bar charts.",
+    "8. Authentication: Implement persistent session login (Context/Zustand + LocalStorage). Do NOT auto-logout. Ensure role-based routing (Super Admin vs Staff).",
+    "9. Exports: Implement CSV/Excel export functionality on data tables.",
+    "10. Testing: strictly add 'data-testid' to all buttons, cards, list items, and inputs."
+  ]
+}
